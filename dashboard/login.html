@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Injibara Laboratory Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3498db;
+            --secondary: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --medical: #3498db;
+            --software: #9b59b6;
+            --physics: #e74c3c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            display: flex;
+            width: 1000px;
+            max-width: 95%;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .login-form {
+            flex: 1;
+            padding: 50px;
+            background: white;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .logo i {
+            font-size: 3rem;
+            color: var(--primary);
+        }
+
+        .logo h1 {
+            color: #2c3e50;
+            font-size: 2rem;
+        }
+
+        .login-header p {
+            color: #7f8c8d;
+            font-size: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7f8c8d;
+        }
+
+        .input-with-icon input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #e0e6ef;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .input-with-icon input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #7f8c8d;
+        }
+
+        .forgot-password {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, var(--primary), #2980b9);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(52, 152, 219, 0.3);
+        }
+
+        .lab-selector {
+            margin-top: 40px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+
+        .lab-selector h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .labs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .lab-card {
+            padding: 20px;
+            border: 2px solid #e0e6ef;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .lab-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .lab-medical {
+            border-color: var(--medical);
+        }
+
+        .lab-medical:hover {
+            background: rgba(52, 152, 219, 0.1);
+        }
+
+        .lab-software {
+            border-color: var(--software);
+        }
+
+        .lab-software:hover {
+            background: rgba(155, 89, 182, 0.1);
+        }
+
+        .lab-physics {
+            border-color: var(--physics);
+        }
+
+        .lab-physics:hover {
+            background: rgba(231, 76, 60, 0.1);
+        }
+
+        .lab-card i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .lab-medical i {
+            color: var(--medical);
+        }
+
+        .lab-software i {
+            color: var(--software);
+        }
+
+        .lab-physics i {
+            color: var(--physics);
+        }
+
+        .lab-card h4 {
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+
+        .lab-card p {
+            font-size: 0.85rem;
+            color: #7f8c8d;
+        }
+
+        .login-sidebar {
+            flex: 1;
+            padding: 50px;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-sidebar h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .login-sidebar p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .features {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .feature i {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-top: 5px;
+        }
+
+        .feature h4 {
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .feature p {
+            margin: 0;
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        .footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .login-container {
+                flex-direction: column;
+            }
+            
+            .labs-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .login-form,
+            .login-sidebar {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <!-- Login Form -->
+        <div class="login-form">
+            <div class="login-header">
+                <div class="logo">
+                    <i class="fas fa-flask"></i>
+                    <h1>Injibara Labs</h1>
+                </div>
+                <p>Laboratory Management System</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="username" placeholder="Enter your username" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <div class="remember-me">
+                        <input type="checkbox" id="remember">
+                        <label for="remember">Remember me</label>
+                    </div>
+                    <a href="#" class="forgot-password">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn-login">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Login to System
+                </button>
+            </form>
+
+            <div class="lab-selector">
+                <h3>Select Laboratory</h3>
+                <div class="labs-grid">
+                    <div class="lab-card lab-medical" onclick="selectLab('medical')">
+                        <i class="fas fa-hospital"></i>
+                        <h4>Medical Lab</h4>
+                        <p>Equipment, consumables, patient samples</p>
+                    </div>
+                    <div class="lab-card lab-software" onclick="selectLab('software')">
+                        <i class="fas fa-laptop-code"></i>
+                        <h4>Software Lab</h4>
+                        <p>Development, servers, licenses</p>
+                    </div>
+                    <div class="lab-card lab-physics" onclick="selectLab('physics')">
+                        <i class="fas fa-atom"></i>
+                        <h4>Physics Lab</h4>
+                        <p>Experiments, safety, research</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer">
+                <p>© 2024 Injibara University. All rights reserved.</p>
+                <p>Need help? <a href="#">Contact System Administrator</a></p>
+            </div>
+        </div>
+
+        <!-- Information Sidebar -->
+        <div class="login-sidebar">
+            <h2>Welcome to Injibara Labs</h2>
+            <p>Manage all your laboratory equipment, bookings, maintenance, and inventory in one unified system.</p>
+
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-microscope"></i>
+                    <div>
+                        <h4>Equipment Management</h4>
+                        <p>Track all laboratory equipment with detailed specifications and maintenance history.</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-calendar-alt"></i>
+                    <div>
+                        <h4>Booking System</h4>
+                        <p>Schedule equipment usage with real-time availability and conflict prevention.</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-chart-bar"></i>
+                    <div>
+                        <h4>Advanced Analytics</h4>
+                        <p>Get insights into equipment utilization, maintenance costs, and lab performance.</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-shield-alt"></i>
+                    <div>
+                        <h4>Safety Compliance</h4>
+                        <p>Ensure safety protocols are followed with automated checks and alerts.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedLab = 'medical';
+        
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Simulate login
+            if (username && password) {
+                alert(`Logging into ${selectedLab.toUpperCase()} Lab...\nUsername: ${username}`);
+                
+                // Redirect to selected lab dashboard
+                switch(selectedLab) {
+                    case 'medical':
+                        window.location.href = 'medical_lab_dashboard.html';
+                        break;
+                    case 'software':
+                        window.location.href = 'software_lab_dashboard.html';
+                        break;
+                    case 'physics':
+                        window.location.href = 'physics_lab_dashboard.html';
+                        break;
+                }
+            } else {
+                alert('Please enter username and password');
+            }
+        });
+        
+        function selectLab(lab) {
+            selectedLab = lab;
+            
+            // Update UI
+            document.querySelectorAll('.lab-card').forEach(card => {
+                card.style.transform = 'translateY(0)';
+                card.style.boxShadow = 'none';
+            });
+            
+            const selectedCard = document.querySelector(`.lab-${lab}`);
+            selectedCard.style.transform = 'translateY(-5px)';
+            selectedCard.style.boxShadow = '0 10px 20px rgba(0, 0, 0, 0.1)';
+            
+            // Update login button
+            const loginBtn = document.querySelector('.btn-login');
+            const colors = {
+                medical: '#3498db',
+                software: '#9b59b6',
+                physics: '#e74c3c'
+            };
+            
+            loginBtn.style.background = `linear-gradient(45deg, ${colors[lab]}, ${colors[lab]}99)`;
+            loginBtn.innerHTML = `<i class="fas fa-sign-in-alt"></i> Login to ${lab.charAt(0).toUpperCase() + lab.slice(1)} Lab`;
+            
+            // Show confirmation
+            alert(`Selected: ${lab.charAt(0).toUpperCase() + lab.slice(1)} Laboratory`);
+        }
+        
+        // Pre-fill demo credentials
+        document.getElementById('username').value = 'injibara_user';
+        document.getElementById('password').value = 'demo123';
+        
+        // Auto-select medical lab by default
+        selectLab('medical');
+    </script>
+</body>
+</html>

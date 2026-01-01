@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipment Management - Injibara Labs</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3498db;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --info: #9b59b6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #2c3e50;
+        }
+
+        .navbar {
+            background: white;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-brand i {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .nav-brand h1 {
+            font-size: 1.5rem;
+            color: #2c3e50;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #7f8c8d;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .page-header h2 {
+            font-size: 1.8rem;
+            color: #2c3e50;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        /* Filters */
+        .filters {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+
+        .filter-group select,
+        .filter-group input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e6ef;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        /* Stats */
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            border-top: 4px solid var(--primary);
+        }
+
+        .stat-card h3 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .stat-card p {
+            color: #7f8c8d;
+        }
+
+        /* Equipment Table */
+        .equipment-table {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #f8f9fa;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #2c3e50;
+            border-bottom: 2px solid #e0e6ef;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e6ef;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .status-operational {
+            background: rgba(46, 204, 113, 0.1);
+            color: var(--success);
+        }
+
+        .status-maintenance {
+            background: rgba(243, 156, 18, 0.1);
+            color: var(--warning);
+        }
+
+        .status-out {
+            background: rgba(231, 76, 60, 0.1);
+            color: var(--danger);
+        }
+
+        .lab-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .badge-medical {
+            background: rgba(52, 152, 219, 0.1);
+            color: var(--primary);
+        }
+
+        .badge-software {
+            background: rgba(155, 89, 182, 0.1);
+            color: var(--info);
+        }
+
+        .badge-physics {
+            background: rgba(231, 76, 60, 0.1);
+            color: var(--danger);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-view {
+            background: rgba(52, 152, 219, 0.1);
+            color: var(--primary);
+        }
+
+        .btn-edit {
+            background: rgba(243, 156, 18, 0.1);
+            color: var(--warning);
+        }
+
+        .btn-delete {
+            background: rgba(231, 76, 60, 0.1);
+            color: var(--danger);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h3 {
+            color: #2c3e50;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #7f8c8d;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e6ef;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .page-btn {
+            padding: 8px 15px;
+            border: 2px solid #e0e6ef;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .page-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .filter-row {
+                flex-direction: column;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-flask"></i>
+            <h1>Injibara Labs</h1>
+        </div>
+        <div class="nav-links">
+            <a href="login.html"><i class="fas fa-home"></i> Dashboard</a>
+            <a href="#" class="active"><i class="fas fa-microscope"></i> Equipment</a>
+            <a href="#"><i class="fas fa-calendar-alt"></i> Bookings</a>
+            <a href="#"><i class="fas fa-tools"></i> Maintenance</a>
+            <a href="#"><i class="fas fa-chart-bar"></i> Reports</a>
+            <a href="#"><i class="fas fa-user"></i> Profile</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h2><i class="fas fa-microscope"></i> Equipment Management</h2>
+            <button class="btn-primary" onclick="openAddModal()">
+                <i class="fas fa-plus"></i> Add New Equipment
+            </button>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label>Search Equipment</label>
+                    <input type="text" placeholder="Search by name or serial number...">
+                </div>
+                <div class="filter-group">
+                    <label>Laboratory</label>
+                    <select>
+                        <option>All Laboratories</option>
+                        <option>Medical Lab</option>
+                        <option>Software Lab</option>
+                        <option>Physics Lab</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Status</label>
+                    <select>
+                        <option>All Status</option>
+                        <option>Operational</option>
+                        <option>Under Maintenance</option>
+                        <option>Out of Service</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Category</label>
+                    <select>
+                        <option>All Categories</option>
+                        <option>Microscopes</option>
+                        <option>Computers</option>
+                        <option>Measurement</option>
+                        <option>Analyzers</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-cards">
+            <div class="stat-card">
+                <h3>84</h3>
+                <p>Total Equipment</p>
+            </div>
+            <div class="stat-card">
+                <h3>72</h3>
+                <p>Operational</p>
+            </div>
+            <div class="stat-card">
+                <h3>8</h3>
+                <p>Under Maintenance</p>
+            </div>
+            <div class="stat-card">
+                <h3>4</h3>
+                <p>Out of Service</p>
+            </div>
+        </div>
+
+        <!-- Equipment Table -->
+        <div class="equipment-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Equipment Name</th>
+                        <th>Serial Number</th>
+                        <th>Laboratory</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Last Maintenance</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>MED-001</td>
+                        <td>
+                            <strong>Centrifuge</strong><br>
+                            <small>Eppendorf 5424R</small>
+                        </td>
+                        <td>SN-2024-001</td>
+                        <td><span class="lab-badge badge-medical">Medical</span></td>
+                        <td>Analyzer</td>
+                        <td><span class="status status-operational">Operational</span></td>
+                        <td>Dec 15, 2024</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="action-btn btn-view" onclick="viewEquipment('MED-001')">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                                <button class="action-btn btn-edit" onclick="editEquipment('MED-001')">
+                                    <i class="fas fa-edit"></i> Edit
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>SOFT-001</td>
+                        <td>
+                            <strong>High-Performance Workstation</strong><br>
+                            <small>Dell Precision 7865</small>
+                        </td>
+                        <td>SN-2024-002</td>
+                        <td><span class="lab-badge badge-software">Software</span></td>
+                        <td>Computer</td>
+                        <td><span class="status status-operational">Operational</span></td>
+                        <td>Dec 18, 2024</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="action-btn btn-view" onclick="viewEquipment('SOFT-001')">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                                <button class="action-btn btn-edit" onclick="editEquipment('SOFT-001')">
+                                    <i class="fas fa-edit"></i> Edit
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>PHYS-001</td>
+                        <td>
+                            <strong>Oscilloscope</strong><br>
+                            <small>Keysight DSOX1204G</small>
+                        </td>
+                        <td>SN-2024-003</td>
+                        <td><span class="lab-badge badge-physics">Physics</span></td>
+                        <td>Measurement</td>
+                        <td><span class="status status-operational">Operational</span></td>
+                        <td>Dec 10, 2024</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="action-btn btn-view" onclick="viewEquipment('PHYS-001')">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                                <button class="action-btn btn-edit" onclick="editEquipment('PHYS-001')">
+                                    <i class="fas fa-edit"></i> Edit
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>MED-002</td>
+                        <td>
+                            <strong>Microscope</strong><br>
+                            <small>Olympus CX23</small>
+                        </td>
+                        <td>SN-2024-004</td>
+                        <td><span class="lab-badge badge-medical">Medical</span></td>
+                        <td>Imaging</td>
+                        <td><span class="status status-maintenance">Maintenance</span></td>
+                        <td>Nov 28, 2024</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="action-btn btn-view" onclick="viewEquipment('MED-002')">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                                <button class="action-btn btn-edit" onclick="editEquipment('MED-002')">
+                                    <i class="fas fa-edit"></i> Edit
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>SOFT-002</td>
+                        <td>
+                            <strong>VR Development Kit</strong><br>
+                            <small>Oculus Quest 2 Pro</small>
+                        </td>
+                        <td>SN-2024-005</td>
+                        <td><span class="lab-badge badge-software">Software</span></td>
+                        <td>VR Equipment</td>
+                        <td><span class="status status-operational">Operational</span></td>
+                        <td>Dec 20, 2024</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="action-btn btn-view" onclick="viewEquipment('SOFT-002')">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                                <button class="action-btn btn-edit" onclick="editEquipment('SOFT-002')">
+                                    <i class="fas fa-edit"></i> Edit
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>PHYS-002</td>
+                        <td>
+                            <strong>Laser System</strong><br>
+                            <small>Coherent Verdi G5</small>
+                        </td>
+                        <td>SN-2024-006</td>
+                        <td><span class="lab-badge badge-physics">Physics</span></td>
+                        <td>Optics</td>
+                        <td><span class="status status-out">Out of Service</span></td>
+                        <td>Oct 15, 2024</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="action-btn btn-view" onclick="viewEquipment('PHYS-002')">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                                <button class="action-btn btn-edit" onclick="editEquipment('PHYS-002')">
+                                    <i class="fas fa-edit"></i> Edit
+                                </button>
+                                <button class="action-btn btn-delete" onclick="deleteEquipment('PHYS-002')">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+            <button class="page-btn">« Previous</button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn">Next »</button>
+        </div>
+    </div>
+
+    <!-- Add Equipment Modal -->
+    <div id="addModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-plus"></i> Add New Equipment</h3>
+                <button class="close-modal" onclick="closeAddModal()">×</button>
+            </div>
+            <form id="addEquipmentForm">
+                <div class="form-group">
+                    <label>Equipment Name *</label>
+                    <input type="text" placeholder="Enter equipment name" required>
+                </div>
+                <div class="form-group">
+                    <label>Serial Number *</label>
+                    <input type="text" placeholder="Enter serial number" required>
+                </div>
+                <div class="form-group">
+                    <label>Laboratory *</label>
+                    <select required>
+                        <option value="">Select Laboratory</option>
+                        <option value="medical">Medical Laboratory</option>
+                        <option value="software">Software Laboratory</option>
+                        <option value="physics">Physics Laboratory</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Category *</label>
+                    <select required>
+                        <option value="">Select Category</option>
+                        <option value="microscope">Microscope</option>
+                        <option value="computer">Computer</option>
+                        <option value="analyzer">Analyzer</option>
+                        <option value="measurement">Measurement</option>
+                        <option value="vr">VR Equipment</option>
+                        <option value="laser">Laser System</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Manufacturer</label>
+                    <input type="text" placeholder="Enter manufacturer">
+                </div>
+                <div class="form-group">
+                    <label>Model</label>
+                    <input type="text" placeholder="Enter model">
+                </div>
+                <div class="form-group">
+                    <label>Purchase Date</label>
+                    <input type="date">
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" placeholder="Enter location (e.g., Shelf A1)">
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select>
+                        <option value="operational">Operational</option>
+                        <option value="maintenance">Under Maintenance</option>
+                        <option value="out">Out of Service</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea placeholder="Enter equipment description"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-primary" onclick="closeAddModal()">Cancel</button>
+                    <button type="submit" class="btn-primary" style="background: var(--success);">Add Equipment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Modal Functions
+        function openAddModal() {
+            document.getElementById('addModal').style.display = 'flex';
+        }
+
+        function closeAddModal() {
+            document.getElementById('addModal').style.display = 'none';
+        }
+
+        // Equipment Functions
+        function viewEquipment(id) {
+            alert(`Viewing equipment: ${id}\n\nThis would show detailed information about the equipment.`);
+        }
+
+        function editEquipment(id) {
+            alert(`Editing equipment: ${id}\n\nThis would open the edit form for this equipment.`);
+        }
+
+        function deleteEquipment(id) {
+            if (confirm(`Are you sure you want to delete equipment ${id}?\n\nThis action cannot be undone.`)) {
+                alert(`Equipment ${id} deleted successfully.`);
+                // In real app, this would remove from database
+            }
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('addModal');
+            if (event.target === modal) {
+                closeAddModal();
+            }
+        }
+
+        // Form submission
+        document.getElementById('addEquipmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('New equipment added successfully!');
+            closeAddModal();
+        });
+    </script>
+</body>
+</html>
